@@ -1,35 +1,53 @@
 package modelo;
 
+import excessoes.EstoqueInsuficienteException;
 
-public abstract class ProdutoFisico extends Produto{
-  public double peso;
-  public int estoque;
-  public ProdutoFisico(String nome,long codigo, String descricao,String categoria,Double preco,Double peso,int estoque) {
-    super(nome,codigo,descricao,categoria,preco,peso,estoque);
+/** Produto físico: tem peso (usado no frete) e estoque limitado. */
+public class ProdutoFisico extends Produto {
+  private double peso; // em kg
+  private int estoque;
+
+  public ProdutoFisico(String nome, long codigo, String descricao, String categoria,
+                       double preco, double peso, int estoque) {
+    super(nome, codigo, descricao, categoria, preco);
+    this.peso = peso;
+    this.estoque = estoque;
+  }
+
+  public double getPeso() { return peso; }
+  public void setPeso(double peso) { this.peso = peso; }
+  public void setEstoque(int estoque) { this.estoque = estoque; }
+
+  @Override
+  public String getTipo() {
+    return "Físico";
   }
 
   @Override
-  public String getCategoria(){
-    return "Produto Fisico";
+  public boolean temEstoque(int quantidade) {
+    return quantidade <= estoque;
   }
+
   @Override
-  public  boolean temEstoque(int quantidade){
-    if((estoque-quantidade)>=0)
-    return true;
-    else return false;
-  }
-  @Override
-  public int getEstoqueDisponivel(int quantidade){
+  public int getEstoqueDisponivel() {
     return estoque;
   }
+
   @Override
-  public double CalcularFrete(int quantidade){
-   double frete;
-   if(preco>= 300.0) return frete=0;
-   else{
-   frete=5.0+(2.0*peso);
-   return frete*quantidade;
-   }
+  public String getEstoqueTexto() {
+    return estoque + " un.";
+  }
+
+  @Override
+  public void baixarEstoque(int quantidade) throws EstoqueInsuficienteException {
+    if (!temEstoque(quantidade)) {
+      throw new EstoqueInsuficienteException(getNome(), quantidade, estoque);
+    }
+    estoque -= quantidade;
+  }
+
+  @Override
+  public void reporEstoque(int quantidade) {
+    estoque += quantidade;
   }
 }
-
