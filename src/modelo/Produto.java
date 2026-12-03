@@ -31,6 +31,9 @@ public abstract class Produto{
   public String getDescricao(){
     return descricao;
   }
+  public String getCategoria(){
+    return categoria;
+  }
   //professor pediu polimorfismo
   public abstract boolean temEstoque(int quantidade);
    // cada uma implementa a sua;
