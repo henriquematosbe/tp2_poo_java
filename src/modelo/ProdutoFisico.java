@@ -4,8 +4,10 @@ package modelo;
 public abstract class ProdutoFisico extends Produto{
   public double peso;
   public int estoque;
-  public ProdutoFisico(String nome,long codigo, String descricao,String categoria,Double preco,Double peso,int estoque) {
-    super(nome,codigo,descricao,categoria,preco,peso,estoque);
+  public ProdutoFisico(String nome,long codigo, String descricao,String categoria,Double preco) {
+    super(nome,codigo,descricao,categoria,preco);
+    this.peso = peso;
+    this.estoque = estoque;
   }
 
   @Override
