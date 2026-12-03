@@ -3,8 +3,12 @@ package modelo;
 
 
 public abstract class ProdutoDigital extends Produto{
-  public ProdutoDigital(String nome,long codigo, String descricao,String categoria,Double preco) {
+  public double tamanhoArquivo;
+  public String linkDownload;
+  public ProdutoDigital(String nome,long codigo, String descricao,String categoria,double preco,double tamanhoArquivo, String linkDownload){
     super(nome,codigo,descricao,categoria,preco);
+    this.tamanhoArquivo = tamanhoArquivo;
+    this.linkDownload = linkDownload;
   }
 
   @Override
@@ -13,7 +17,7 @@ public abstract class ProdutoDigital extends Produto{
   }
   @Override
   public  boolean temEstoque(int quantidade){
-    return true; // sempre viai ter;
+    return true; // sempre vai ter;
   }
   @Override
   public String getEstoqueDisponivel(){
